@@ -43,7 +43,7 @@ entities = p.nearby_entities(player_name: 'jeremy', range: 20)
 
 # Recipes
 
-## Set a block above a player's head
+## Place a block above a player's head
 
 ```
 player = p.player name: 'jeremy'

@@ -1,10 +1,12 @@
 Currently, these are valid block types:
 
-* ACACIA_WOOD
-* COBBLESTONE
-* DIAMOND_BLOCK
-* GLASS
-* GOLD_ORE
-* IRON_ORE
-* NETHERITE_BLOCK
-* WATER
+|Block type|
+|----------|
+|ACACIA_WOOD|
+|COBBLESTONE|
+|DIAMOND_BLOCK|
+|GLASS|
+|GOLD_ORE|
+|IRON_ORE|
+|NETHERITE_BLOCK|
+|WATER|

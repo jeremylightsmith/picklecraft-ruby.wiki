@@ -14,7 +14,7 @@ p = Picklecraft::Client.new(server: 'flarion.local', verbose: true)
 p.place_block(type: 'GLASS', x: 200, y: 300, z: -500)
 ```
 
-the 'type' will be one of [block types]
+the 'type' will be one of [[Block Types]]
 
 ## Get all players
 

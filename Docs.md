@@ -4,7 +4,7 @@ This is how to use picklecraft-ruby.
 
 ## Get a connection
 
-```
+```ruby
 p = Picklecraft::Client.new(server: 'flarion.local', verbose: true)
 ```
 
@@ -45,7 +45,7 @@ entities = p.nearby_entities(player_name: 'jeremy', range: 20)
 
 ## Place a block above a player's head
 
-```
+```ruby
 player = p.player name: 'jeremy'
 x,y,z = player['position']
 p.place_block 'GLASS', x: x, y: y + 2, z: z

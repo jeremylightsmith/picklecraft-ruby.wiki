@@ -27,5 +27,5 @@ player = p.player(name: 'mikalightsmith')
 # Get nearby entities
 
 ```
-p.nearby_entities(player_name: 'mikalightsmith', range: 20)
+entities = p.nearby_entities(player_name: 'mikalightsmith', range: 20)
 ```

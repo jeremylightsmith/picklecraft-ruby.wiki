@@ -8,24 +8,33 @@ p = Picklecraft::Client.new(server: 'flarion.local', verbose: true)
 
 # Place a block
 
-```
+```ruby
 p.place_block(type: 'GLASS', x: 200, y: 300, z: -500)
 ```
 
 # Get all players
 
-```
+```ruby
 players = p.players
+
+=> [{"rotation"=>[-4.4999704, -351.89972], "name"=>"jeremy", "id"=>1121, "position"=>[100.50084227348208, 68.0, -128.58622119695713]}]
 ```
 
 # Get specific player
 
-```
-player = p.player(name: 'mikalightsmith')
+```ruby
+player = p.player(name: 'jeremy')
+
+=> {"rotation"=>[-4.4999704, -351.89972], "name"=>"jeremy", "id"=>1121, "position"=>[100.50084227348208, 68.0, -128.58622119695713]}
 ```
 
 # Get nearby entities
 
-```
-entities = p.nearby_entities(player_name: 'mikalightsmith', range: 20)
+```ruby
+entities = p.nearby_entities(player_name: 'jeremy', range: 20)
+
+=> => [
+  {"rotation"=>[0.0, 144.65784], "name"=>"Skeleton", "id"=>1547, "position"=>[102.94159925548978, 52.0, -116.88061295634945]}, 
+  {"rotation"=>[0.0, 269.92163], "name"=>"Zombie", "id"=>1417, "position"=>[112.88471024118915, 71.0, -126.49907592295955]}
+]
 ```

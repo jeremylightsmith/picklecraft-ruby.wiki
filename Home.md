@@ -5,23 +5,49 @@ This is how to use picklecraft-ruby.
 ## Get a connection
 
 ```ruby
-p = Picklecraft::Client.new(server: 'flarion.local', verbose: true)
+require_relative '../../lib/picklecraft'
+
+p = Picklecraft.client::Client.new(server: 'flarion.local', verbose: true, exit_on_error: true)
 ```
 
 ## Place a block
 
+To place a glass block at x,y,z of 200, 300, -500:
+
 ```ruby
-p.place_block(type: 'GLASS', x: 200, y: 300, z: -500)
+p.place_block(type: 'glass', position: [200, 300, -500])
 ```
 
-the 'type' will be one of [[Block Types]]
+the 'type' will be one of [Block Types](https://minecraft-ids.grahamedgecombe.com/) (look at the names that start with "minecraft:")
+
+## Place many blocks
+
+To fill all the space from one point to another with water:
+
+```python
+p.place_blocks(type: 'water', from: [200, 300, -500], to: [300, 100, -600])
+```
+
+## Place blocks in a line
+
+Given a position and rotation, you can place a line of blocks:
+
+```
+p.place_blocks_in_line(type: 'iron_ore', position: [100, 200, 300], rotation: 194.55, length: 5)
+```
+
+To place 20 blocks in the direction a player is looking:
+
+```
+p.place_blocks_in_line(type: 'iron_ore', position: player.position, rotation: player.rotation[1], length: 20)
+```
 
 ## Get all players
 
 ```ruby
 players = p.players
 
-=> [{"rotation"=>[-4.4999704, -351.89972], "name"=>"jeremy", "id"=>1121, "position"=>[100.50084227348208, 68.0, -128.58622119695713]}]
+=> [#<Player rotation=[-27.59996, 54.59968], name="jeremy", id=6403, position=[58.99160603028287, 72.0, -160.79038296196083]>]
 ```
 
 ## Get specific player
@@ -29,7 +55,23 @@ players = p.players
 ```ruby
 player = p.player(name: 'jeremy')
 
-=> {"rotation"=>[-4.4999704, -351.89972], "name"=>"jeremy", "id"=>1121, "position"=>[100.50084227348208, 68.0, -128.58622119695713]}
+=> #<Player rotation=[-27.59996, 54.59968], name="jeremy", id=6403, position=[58.99160603028287, 72.0, -160.79038296196083]>
+```
+
+To get position information for that player:
+
+```
+player.position
+=> [100.50084227348208, 68.0, -128.58622119695713]
+
+player.x
+=> 100
+
+player.y
+=> 68
+
+player.z
+=> -128
 ```
 
 ## Get nearby entities
